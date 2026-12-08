@@ -127,9 +127,33 @@ stellar_manip_o_systemcraft_disabled = {
     effect = {
         custom_tooltip = "giga_menu_disabled"
         remove_global_flag = stellar_manip_o_systemcraft_disabled
-        remove_global_flag = systemcraft_disabled
-        remove_global_flag = warplanet_disabled
-        remove_global_flag = warmoon_disabled
+		if = {
+            limit = { has_global_flag = systemcraft_disabled }
+            remove_global_flag = systemcraft_disabled
+            # set a default cap, otherwise enabling after a preset that disabled systemcraft selects no setting
+            if = {
+                limit = {
+                    NOR = {
+                        has_global_flag = systemcraft_capped_1
+                        has_global_flag = systemcraft_capped_2
+                        has_global_flag = systemcraft_capped_3
+                        has_global_flag = systemcraft_capped_r
+                        has_global_flag = systemcraft_capped_u
+                    }
+                }
+                set_global_flag = systemcraft_capped_1
+            }
+            remove_global_flag = warplanet_disabled
+            remove_global_flag = warmoon_disabled
+            # sets planets and moon to a usable limit
+            remove_flags_warmoon = yes
+            set_global_flag = warmoon_capped_u
+            remove_flags_warplanet = yes
+            set_global_flag = warplanet_capped_u
+            # systemcraft needs
+            remove_global_flag = giga_celestial_printing_moon_disabled
+            remove_global_flag = giga_celestial_printing_planet_disabled
+        }
     }
 }
 

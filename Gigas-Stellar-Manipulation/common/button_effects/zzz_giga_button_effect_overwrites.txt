@@ -83,6 +83,9 @@ celestial_printing_moon_x_disabled = {
         custom_tooltip = "giga_celestial_printing_moon_enabled"
         hidden_effect = {
             set_global_flag = giga_celestial_printing_moon_disabled
+            set_global_flag = systemcraft_disabled # systemcraft needs
+            # STELLAR MANIP: O-class systemcraft goes with systemcraft
+            set_global_flag = stellar_manip_o_systemcraft_disabled
             if = { #Planet Printer tech requires Moon Printer tech
                 limit = {
                     NOT = {
@@ -112,6 +115,9 @@ celestial_printing_planet_x_disabled = {
         custom_tooltip = "giga_celestial_printing_planet_enabled"
         hidden_effect = {
             set_global_flag = giga_celestial_printing_planet_disabled
+            set_global_flag = systemcraft_disabled # systemcraft needs
+            # STELLAR MANIP: O-class systemcraft goes with systemcraft
+            set_global_flag = stellar_manip_o_systemcraft_disabled
             # STELLAR MANIP: Systemcraft Assembler tech requires Planet Printer tech
             set_global_flag = stellar_manip_assembler_disabled
         }
